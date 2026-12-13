@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hey, kini ♡</title>
+<meta name="claude:search" content="A small handmade love-letter website with a scrapbook look. You can flip notes, answer a date question, open an envelope, pull reasons from a jar and tick off a shared to-do list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="front">
+
+<main>
+  <header class="hero">
+    <p class="margin-note tl">(this took me way too long)</p>
+    <h1>hey, kini ♡</h1>
+    <p class="lead">i made you a little something</p>
+    <p class="hand dq">dont question it. just explore</p>
+
+    <div class="heart-row">
+    <button class="big-heart" id="heroHeart" aria-label="a beating heart">
+      <svg viewBox="0 0 120 110" aria-hidden="true">
+        <path class="fill" d="M60 100C30 80 8 60 9 37 10 20 23 10 37 11c11 1 19 8 23 18 5-11 14-19 27-18 15 1 25 13 24 28-2 24-27 43-51 61Z"/>
+        <path class="line" d="M62 97C35 81 12 62 11 40 10 22 24 12 39 14c10 2 17 8 21 17 6-10 15-18 28-17 14 2 23 14 21 29-3 21-24 38-47 56"/>
+      </svg>
+      <span>k</span>
+    </button>
+    </div>
+    <p class="margin-note byme">made by me</p>
+
+    <button class="btn red open" id="openBtn">open it ♡</button>
+  </header>
+
+  <button class="btn plain back" id="backBtn">↺ flip back</button>
+
+  <section id="about">
+    <h2>a few things about you</h2>
+    <p class="hand sub">tap them. theres more underneath</p>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section id="date">
+    <h2>so... when are we going on our first date?</h2>
+    <p class="hand sub">choose carefully</p>
+    <div class="answers">
+      <button class="btn red" id="yesBtn">YES!!</button>
+      <span class="no-slot" id="noSlot"><button class="btn plain" id="noBtn">no :(</button></span>
+    </div>
+    <p class="yes-msg" id="yesMsg" role="status" hidden></p>
+    <p class="margin-note">p.s. i may have broken the no button. on purpose</p>
+  </section>
+
+  <section id="buttons">
+    <h2>some very important buttons</h2>
+    <div class="drawer">
+      <div class="gadget">
+        <button class="round" id="heartBtn" aria-label="release hearts">♥</button>
+        <p class="hand" id="heartCount">free hearts. take some</p>
+      </div>
+      <div class="gadget">
+        <button class="btn pink" id="loveBtn">do you love me?</button>
+        <p class="answer hand" id="loveAnswer" role="status"></p>
+      </div>
+      <div class="gadget">
+        <button class="btn plain" id="missBtn">click if you miss me</button>
+        <p class="answer hand" id="missAnswer" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cookie">
+    <h2>fortune cookie</h2>
+    <p class="hand sub">crack it open</p>
+    <button class="cookie" id="cookieBtn" aria-label="crack the cookie">
+      <svg viewBox="0 0 160 100" aria-hidden="true">
+        <path class="half l" d="M80 18C40 8 8 30 10 60c2 26 34 34 70 28Z"/>
+        <path class="half r" d="M80 18c40-10 72 12 70 42-2 26-34 34-70 28Z"/>
+      </svg>
+    </button>
+    <p class="slip" id="fortune" role="status" hidden></p>
+  </section>
+
+  <section id="since">
+    <h2>how long youve been stuck with me</h2>
+    <p class="days"><b id="days">0</b> days</p>
+    <p id="clock" class="clock"></p>
+    <p class="margin-note">(i counted. twice)</p>
+    <div class="distance" id="distance">
+      <span class="pin">me</span>
+      <svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M4 38C50 2 90 48 122 22S176 6 196 30"/></svg>
+      <span class="pin">you</span>
+      <p class="hand" id="distanceText"></p>
+    </div>
+  </section>
+
+  <section id="forecast">
+    <h2>todays forecast for kini</h2>
+    <div class="card">
+      <svg class="sun" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="15"/><path d="M40 7v10M40 63v10M7 40h10M63 40h10M17 17l7 7M56 56l7 7M63 17l-7 7M24 56l-7 7"/></svg>
+      <p class="hand where">wherever you are, today:</p>
+      <ul id="fcList"></ul>
+      <button class="btn pink" id="fcBtn">check again</button>
+    </div>
+  </section>
+
+  <section id="jar">
+    <h2>random reasons why i like you</h2>
+    <button class="jar" id="jarBtn" aria-label="pull a reason out of the jar">
+      <span class="lid"></span>
+      <span class="glass"><i>♥</i><i>♡</i><i>♥</i><i>♡</i><i>♥</i><i>♥</i><i>♡</i><b>reasons</b></span>
+    </button>
+    <p class="hand sub">tap the jar</p>
+    <p class="margin-note">there are more. the jar is just small</p>
+    <p class="slip" id="reason" role="status" hidden></p>
+  </section>
+
+  <section id="game">
+    <h2>catch the hearts</h2>
+    <p class="hand sub">20 seconds. use your finger</p>
+    <div class="arena" id="arena">
+      <p class="hud">caught: <b id="gScore">0</b> &nbsp; time: <b id="gTime">20</b></p>
+      <p class="hand gend" id="gEnd" role="status" hidden></p>
+      <button class="btn red" id="gStart">start</button>
+    </div>
+  </section>
+
+  <section id="coupons">
+    <h2>coupons</h2>
+    <p class="hand sub">tap one to use it. no returns</p>
+    <div class="tickets" id="tickets"></div>
+  </section>
+
+  <section id="quiz">
+    <h2>how well do you know me?</h2>
+    <p class="hand sub">there are no wrong answers. i checked</p>
+    <div class="quiz-box" id="quizBox"></div>
+  </section>
+
+  <section id="playlist">
+    <h2>songs</h2>
+    <div class="tabs">
+      <button class="btn plain" id="tabMine" aria-pressed="true">mine, for you</button>
+      <button class="btn plain" id="tabHers" aria-pressed="false">yours</button>
+    </div>
+    <p class="hand sub" id="plTitle"></p>
+    <ul class="tracks" id="tracks"></ul>
+  </section>
+
+  <section id="envelope">
+    <h2>youve got mail</h2>
+    <button class="envelope" id="envBtn" aria-expanded="false" aria-controls="envLetter" aria-label="open the envelope">
+      <span class="flap"></span><span class="seal">♥</span><span class="to">for kini</span>
+    </button>
+    <div class="paper" id="envLetter" hidden></div>
+  </section>
+
+  <section id="plans">
+    <h2>things were gonna do together</h2>
+    <div class="list-paper">
+      <ul id="checklist"></ul>
+      <p class="hand" id="progress" role="status"></p>
+    </div>
+    <p class="margin-note">(we can add more. i have ideas)</p>
+  </section>
+
+  <section id="last">
+    <h2>one last thing...</h2>
+    <div class="paper final" id="finalLetter"></div>
+  </section>
+</main>
+
+<footer>
+  <p>made with love, just for kini <button id="footHeart" class="tiny" aria-label="heart">♡</button></p>
+  <button class="secret" id="secretBtn" aria-label="a hidden thing">psst</button>
+</footer>
+
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-label="secret note" hidden>
+  <div class="popup-note">
+    <p id="popupText"></p>
+    <button class="btn pink" id="popupClose">oki ♡</button>
+  </div>
+</div>
+
+<noscript><p style="text-align:center">turn on javascript, kini. its worth it</p></noscript>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
